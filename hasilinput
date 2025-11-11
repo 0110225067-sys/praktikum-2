@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hasil Pembelian</title>
+  <style>
+    /* ==== GLOBAL ==== */
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #dff1ff, #ffffff);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    /* ==== NAVBAR ==== */
+    .navbar {
+      background: #0066cc;
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: flex-start;
+      gap: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .navbar a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .navbar a:hover {
+      opacity: 0.8;
+    }
+
+    /* ==== CONTAINER ==== */
+    .container {
+      max-width: 900px;
+      background: #fff;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(15px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+      text-align: center;
+      color: #0066cc;
+      margin-bottom: 25px;
+    }
+
+    /* ==== LAYOUT ==== */
+    .content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    /* ==== FOTO ==== */
+    .image-box {
+      flex: 1;
+      text-align: center;
+    }
+
+    .image-box img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+
+    .image-box img:hover {
+      transform: scale(1.03);
+    }
+
+    /* ==== DETAIL ==== */
+    .details {
+      flex: 2;
+      background: #f9fcff;
+      border-radius: 12px;
+      padding: 20px 25px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.03);
+    }
+
+    .detail-item {
+      margin-bottom: 14px;
+    }
+
+    .detail-item strong {
+      display: inline-block;
+      width: 160px;
+      color: #0056b3;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #0066cc;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 25px;
+    }
+
+    .btn:hover {
+      background: #004c99;
+      transform: translateY(-2px);
+    }
+
+    /* ==== RESPONSIVE ==== */
+    @media (max-width: 700px) {
+      .content {flex-direction: column; align-items: center;}
+      .details {width: 100%;}
+      .image-box img {max-width: 250px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <a href="form.html">Kembali ke Form</a>
+    <a href="#">Home</a>
+    <a href="#">Transaction History</a>
+  </div>
+
+  <div class="container">
+    <h2>💳 Detail Transaksi Pembelian</h2>
+
+    <div class="content">
+      <div class="image-box">
+        <img id="resultImg" src="" alt="Foto Barang">
+      </div>
+
+      <div class="details">
+        <div class="detail-item"><strong>Judul:</strong> <span id="rTitle"></span></div>
+        <div class="detail-item"><strong>Deskripsi:</strong> <span id="rDesc"></span></div>
+        <div class="detail-item"><strong>No Rekening:</strong> <span id="rAcc"></span></div>
+        <div class="detail-item"><strong>Bank:</strong> <span id="rBank"></span></div>
+        <div class="detail-item"><strong>Atas Nama:</strong> <span id="rHolder"></span></div>
+        <div class="detail-item"><strong>Jumlah Transaksi:</strong> <span id="rTransaction"></span></div>
+        <div class="detail-item"><strong>Nomor HP:</strong> <span id="rPhone"></span></div>
+        <div class="detail-item"><strong>Email:</strong> <span id="rEmail"></span></div>
+
+        <a href="putri.html" class="btn">← Kembali ke Form</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('transaksi'));
+    if (data) {
+      document.getElementById('rTitle').textContent = data.title;
+      document.getElementById('rDesc').textContent = data.desc;
+      document.getElementById('rAcc').textContent = data.accnum;
+      document.getElementById('rBank').textContent = data.bank;
+      document.getElementById('rHolder').textContent = data.holder;
+      document.getElementById('rTransaction').textContent = data.transaction;
+      document.getElementById('rPhone').textContent = data.phones;
+      document.getElementById('rEmail').textContent = data.emails;
+      document.getElementById('resultImg').src = data.image;
+    } else {
+      document.body.innerHTML = `
+        <div style='text-align:center;margin-top:100px'>
+          <h3>Belum ada data transaksi.</h3>
+          <a href='form.html' class='btn'>Isi Form</a>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

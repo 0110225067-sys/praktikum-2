@@ -1,0 +1,310 @@
+!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Penjualan Skincare</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f9f9f9, #e8f0fe);
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      background: #1a237e;
+      color: #fff;
+      padding: 12px 30px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      font-weight: 500;
+    }
+    .navbar a {
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .navbar a:hover {
+      color: #ffeb3b;
+    }
+
+    .container {
+      max-width: 950px;
+      background: #fff;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      display: flex;
+      gap: 25px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .left {
+      flex: 1;
+      text-align: center;
+    }
+
+    .left img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      border-radius: 10px;
+      border: 3px dashed #90caf9;
+      margin-bottom: 15px;
+      object-fit: cover;
+      background: #f0f4ff;
+    }
+
+    .upload-label {
+      display: inline-block;
+      background: #1a237e;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .upload-label:hover {
+      background: #3949ab;
+    }
+    .left input[type="file"] {
+      display: none;
+    }
+
+    .right {
+      flex: 2;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #1a237e;
+      border-left: 4px solid #1a237e;
+      padding-left: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: #1a237e;
+      box-shadow: 0 0 4px rgba(26,35,126,0.2);
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      height: 90px;
+    }
+
+    .checkbox-group {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      margin-top: -5px;
+      margin-bottom: 8px;
+      min-height: 14px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px 15px;
+      font-size: 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button[type="submit"] {
+      background: #43a047;
+      color: white;
+    }
+    button[type="submit"]:hover {
+      background: #388e3c;
+    }
+
+    button[type="reset"] {
+      background: #b0bec5;
+      color: #263238;
+    }
+    button[type="reset"]:hover {
+      background: #90a4ae;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="#">Beranda</a>
+    <a href="#">Buat Tautan</a>
+    <a href="#">Riwayat</a>
+    <a href="#">Kebijakan</a>
+    <a href="#">Logout</a>
+  </div>
+
+  <div class="container">
+    <div class="left">
+      <img id="preview" src="https://via.placeholder.com/250x200?text=Preview+Foto" alt="Preview Foto">
+      <label for="upload" class="upload-label">📸 Pilih Foto Barang</label>
+      <input type="file" id="upload" accept="image/*">
+    </div>
+
+    <div class="right">
+      <form id="formTransaksi">
+        <h2>Form Penjualan Barang</h2>
+
+        <div class="form-group">
+          <label for="title">Nama Barang</label>
+          <input type="text" id="title" placeholder="Contoh: Skincare Glow Up" required>
+          <div class="error" id="err-title"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="desc">Deskripsi Barang</label>
+          <textarea id="desc" placeholder="Tulis detail produk seperti bahan, ukuran, warna, dan kondisi..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="accnum">Nomor Rekening</label>
+          <input type="text" id="accnum" placeholder="Contoh: 123-4567890" required>
+          <div class="error" id="err-accnum"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="bank">Pilih Bank</label>
+          <select id="bank">
+            <option>BRI</option>
+            <option>Mandiri</option>
+            <option>BNI</option>
+            <option>BCA</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="holder">Nama Pemilik Rekening</label>
+          <input type="text" id="holder" placeholder="Contoh: Hani" required>
+          <div class="error" id="err-holder"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="transaction">Jumlah Transaksi</label>
+          <input type="number" id="transaction" min="1" max="10" value="1">
+        </div>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" checked> Kirim Ke Nomor Telepon</label>
+          <label><input type="checkbox" checked> Kirim Ke Email</label>
+        </div>
+
+        <div class="form-group">
+          <label for="phones">Nomor Telepon</label>
+          <input type="tel" id="phones" placeholder="08xxxxxxxxxx" required>
+        </div>
+
+        <div class="form-group">
+          <label for="emails">Alamat Email</label>
+          <input type="email" id="emails" placeholder="nama@email.com" required>
+        </div>
+
+        <div class="btn-group">
+          <button type="reset">🔄 Reset</button>
+          <button type="submit">💾 Simpan & Lanjut</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let uploadedImage = "";
+
+    document.getElementById('upload').addEventListener('change', function() {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('preview').src = e.target.result;
+          uploadedImage = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById('formTransaksi').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const title = document.getElementById('title').value.trim();
+      const accnum = document.getElementById('accnum').value.trim();
+      const holder = document.getElementById('holder').value.trim();
+
+      document.getElementById('err-title').textContent = '';
+      document.getElementById('err-accnum').textContent = '';
+      document.getElementById('err-holder').textContent = '';
+
+      let valid = true;
+      if (!title) { document.getElementById('err-title').textContent = 'Nama barang wajib diisi!'; valid = false; }
+      if (!accnum) { document.getElementById('err-accnum').textContent = 'Nomor rekening wajib diisi!'; valid = false; }
+      if (!holder) { document.getElementById('err-holder').textContent = 'Nama pemilik wajib diisi!'; valid = false; }
+
+      if (!valid) return;
+
+      const data = {
+        title,
+        desc: document.getElementById('desc').value,
+        accnum,
+        bank: document.getElementById('bank').value,
+        holder,
+        transaction: document.getElementById('transaction').value,
+        phones: document.getElementById('phones').value,
+        emails: document.getElementById('emails').value,
+        image: uploadedImage || "https://via.placeholder.com/200x150?text=No+Image"
+      };
+      localStorage.setItem('transaksi', JSON.stringify(data));
+
+      window.location.href = "hasilinput.html";
+    });
+  </script>
+</body>
+</html>
